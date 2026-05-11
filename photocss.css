@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css?family=Arima+Madurai:300');
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+h1 {
+	font-family: 'Arima Madurai', cursive;
+	color: black;
+	font-size: 4rem;
+	letter-spacing: -3px;
+	text-shadow: 0px 1px 1px rgba(255,255,255,0.6);
+	position: relative;
+	z-index: 3;
+}
+
+.container2 {
+	z-index: 1;
+	position: relative;
+	overflow: hidden;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 100vh;
+	min-height: 35rem;
+	background-image: linear-gradient(to bottom,  rgba(255,168,76,0.6) 0%,rgba(255,123,13,0.6) 100%), url('https://images.unsplash.com/photo-1446824505046-e43605ffb17f');
+	background-blend-mode: soft-light;
+	background-size: cover;
+	background-position: center center;
+	padding: 2rem;
+}
+
+.bird {
+	background-image: url(https://s3-us-west-2.amazonaws.com/s.cdpn.io/174479/bird-cells-new.svg);
+	background-size: auto 100%;
+	width: 88px;
+	height: 125px;
+	will-change: background-position;
+	
+	animation-name: fly-cycle;
+	animation-timing-function: steps(10);
+	animation-iteration-count: infinite;
+
+	&--one {
+		animation-duration: 1s;
+		animation-delay: -0.5s;		
+	}
+	
+	&--two {
+		animation-duration: 0.9s;
+		animation-delay: -0.75s;
+	}
+	
+	&--three {
+		animation-duration: 1.25s;
+		animation-delay: -0.25s;
+	}
+	
+	&--four {
+		animation-duration: 1.1s;
+		animation-delay: -0.5s;
+	}
+
+}
+
+.bird-container {
+	position: absolute;
+	top: 20%;
+	left: -10%;
+	transform: scale(0) translateX(-10vw);
+	will-change: transform;
+	
+	animation-name: fly-right-one;
+	animation-timing-function: linear;
+	animation-iteration-count: infinite;
+	
+	&--one {
+		animation-duration: 15s;
+		animation-delay: 0;
+	}
+	
+	&--two {
+		animation-duration: 16s;
+		animation-delay: 1s;
+	}
+	
+	&--three {
+		animation-duration: 14.6s;
+		animation-delay: 9.5s;
+	}
+	
+	&--four {
+		animation-duration: 16s;
+		animation-delay: 10.25s;
+	}
+	
+}
+
+@keyframes fly-cycle {
+	
+	100% {
+		background-position: -900px 0;
+	}
+	
+}
+
+@keyframes fly-right-one {
+	
+	0% {
+		transform: scale(0.3) translateX(-10vw);
+	}
+	
+	10% {
+		transform: translateY(2vh) translateX(10vw) scale(0.4);
+	}
+	
+	20% {
+		transform: translateY(0vh) translateX(30vw) scale(0.5);
+	}
+	
+	30% {
+		transform: translateY(4vh) translateX(50vw) scale(0.6);
+	}
+	
+	40% {
+		transform: translateY(2vh) translateX(70vw) scale(0.6);
+	}
+	
+	50% {
+		transform: translateY(0vh) translateX(90vw) scale(0.6);
+	}
+	
+	60% {
+		transform: translateY(0vh) translateX(110vw) scale(0.6);
+	}
+	
+	100% {
+		transform: translateY(0vh) translateX(110vw) scale(0.6);
+	}
+	
+}
+
+@keyframes fly-right-two {
+	
+	0% {
+		transform: translateY(-2vh) translateX(-10vw) scale(0.5);
+	}
+	
+	10% {
+		transform: translateY(0vh) translateX(10vw) scale(0.4);
+	}
+	
+	20% {
+		transform: translateY(-4vh) translateX(30vw) scale(0.6);
+	}
+	
+	30% {
+		transform: translateY(1vh) translateX(50vw) scale(0.45);
+	}
+	
+	40% {
+		transform: translateY(-2.5vh) translateX(70vw) scale(0.5);
+	}
+	
+	50% {
+		transform: translateY(0vh) translateX(90vw) scale(0.45);
+	}
+	
+	51% {
+		transform: translateY(0vh) translateX(110vw) scale(0.45);
+	}
+	
+	100% {
+		transform: translateY(0vh) translateX(110vw) scale(0.45);
+	}
+	
+}
+
+/* Configuraciones universales */
+:root{
+    --bg: #f5f7fb;
+    --card-bg: #ffffff;
+    --muted: #6b7280;
+    --accent: #2563eb;
+    --accent-600: #1e40af;
+}
+/*Selector universal*/
+*{box-sizing:border-box} /*Configuración de borde del contenido general de la webpage*/
+html,body{height:100%} /*Tamaño del body y webpage general*/
+body{
+    margin:0; /*Margen del body*/
+    font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; /*Tipo de fuente adaptable al sistema operativo*/
+    background:var(--bg); /*Color de fondo de la webpage*/
+    color:#0f172a; /*Color del texto general*/
+    -webkit-font-smoothing:antialiased; /*Mejora la visibilidad de las fuentes en navegadores WebKit */
+}
+ /*Contenedor*/
+.container{
+    max-width:1100px; /*Ancho máximo del contenedor*/
+    margin:32px auto; /*Margen superior e inferior de 32px, y centrado horizontalmente*/
+    padding:0 16px 48px; /*Espaciado lateral e inferior*/
+}
+/*Título de la página*/
+.page-title{
+    text-align:center; /*Alineación central del título*/
+    margin:0 0 24px; /*Margen inferior de 24px*/
+    font-weight:600; /*Tamaño de la fuente del título*/
+}
+/*Estilo general de las tarjetas agrupadas*/
+.cards{
+    display:grid; /*Formato grid (celdas)*/
+    grid-template-columns:repeat(1,1fr); /*Formato de columna, 1,1,fr significa 1 fracción de la grilla que sería 1 fracción del espacio disponible*/
+    gap:20px; /*Indicación de espacio entre celdas*/
+}
+/*Configuración de las tarjetas*/
+.card{
+    display:flex; /*Visualización en columna*/
+    flex-direction:column; /*Organización vertical en columnas*/
+    background:var(--card-bg); /*Color de fondo de la tarjeta*/
+    border-radius:12px; /*Bordes redondeados*/
+    overflow:hidden; /*Oculta el contenido que excede los límites de la tarjeta*/
+    box-shadow:0 6px 18px rgba(14,23,41,0.06); /*Sombra de la tarjeta*/
+    transition:transform .22s ease, box-shadow .22s ease; /*Transición suave para transformaciones y cambios de sombra al interactuar con la tarjeta*/
+}
+.card:hover{transform:translateY(-6px); box-shadow:0 12px 30px rgba(14,23,41,0.12)} /*Aplicar efecto al colocar el cursor sobre la tarjeta*/
+/*Contenido multimedia de la tarjeta (imágenes)*/
+.card-media{
+    width:100%; /*Ancho del contenedor multimedia*/
+    aspect-ratio: 16/9;  /*Indica la relación de aspecto de la imagen en base a 16 : 9  que son 16 unidades de ancho por 9 unidades de alto*/
+    overflow:hidden; /*Oculta el contenido que excede los límites del contenedor*/
+    background:linear-gradient(90deg, rgba(0,0,0,0.04), rgba(0,0,0,0.02)); /*Genera un gradiente lineal(Color gradiente, que poco a poco reduce su opacidad) para el fondo del contenedor multimedia*/
+}
+.card-media img{
+    width:100%; /*Ancho de la imagen*/
+    height:100%; /*Alto de la imagen*/
+    object-fit:cover; /*Ajusta la imagen para cubrir completamente el contenedor, recortando si es necesario para mantener la proporción*/
+    display:block; /*Elimina el espacio debajo de la imagen causado por su naturaleza inline( */
+    transition:transform .6s ease; /*Transición suave para transformaciones al interactuar con la imagen*/
+}
+.card:hover .card-media img{ transform:scale(1.06) } 
+/*Contenido de la card*/
+.card-body{
+    padding:16px; /*Espaciado interno de la tarjeta*/
+    display:flex; /*Contenido flexible*/
+    flex-direction:column; /*Vertical en columnas*/
+    gap:12px; /*Espaciado entre elementos internos*/
+}
+.card-title{
+    margin:0; /*Margen del título nulo*/
+    font-size:1.05rem; /*Tamaño de la fuente utilizando configuración de tamaño*/
+}
+.card-text{
+    margin:0;/*Margen nulo*/
+    color:var(--muted); /*Color de la letra en base a variable Muted*/
+    font-size:0.95rem; /*Tamaño de la fuente utilizando configuración de tamaño*/
+    line-height:1.45; /*Altura de línea para mejorar la legibilidad del texto*/
+}
+.card-tags{display:flex; gap:8px; flex-wrap:wrap} 
+/*Contenedor de etiquetas, con visualización flexible, espacio entre etiquetas de 8px y permite que las etiquetas se envuelvan a la siguiente línea si no caben en una sola línea*/
+.tag{ /*Estilo de etiquetas*/
+    background:#eef2ff; /*Color de fondo de las etiquetas*/
+    color:var(--accent-600); /*Color de la letra en base a variable*/
+    padding:4px 8px; /*Espaciado interno de las etiquetas*/
+    font-size:0.8rem; /*Tamaño de la fuente*/
+    border-radius:999px; /*Bordes redondeados para las etiquetas*/
+}
+.card-btn{ /*Estilo del botón*/
+    margin-top:auto; /*Ajuste vertical en base a la disposición flexible*/
+    align-self:flex-start; /*Alineación del contenido - horizontal en este caso*/
+    text-decoration:none; /*Elimina decoración de texto*/
+    background:var(--accent); /*Color de fondo del botón en base a variable*/
+    color:white; /*Color de la letra*/
+    padding:8px 12px; /*Espaciado interno del botón*/
+    border-radius:8px; /*Formato redondeado*/
+    font-weight:600; /*Tamaño de la fuente*/
+    transition:background .18s ease, transform .12s ease; /*Transición suave para transformaciones y cambios de fondo*/
+}
+.card-btn:hover{ background:var(--accent-600); transform:translateY(-2px) } 
+/*Efecto al colocar el cursor sobre el botón*/
+
+/* Responsive layout Funciones animadas para la multimedia */
+@media(min-width:640px){ /*Tamaño minimo de 640 píxeles*/
+    .cards{ grid-template-columns:repeat(2,1fr); } /*Formato de columna, 2,1,fr significa 2 fracciones de la grilla que sería 2 fracciones del espacio disponible*/
+}
+@media(min-width:980px){
+    .cards{ grid-template-columns:repeat(4,1fr); }
+    .card{min-height:320px} /*Altura mínima de la tarjeta*/
+}
+
+/* small accessibility helpers - Generar animación de línea subrayando el objeto*/
+a.card-btn:focus{outline:3px solid rgba(37,99,235,0.18); outline-offset:3px}
